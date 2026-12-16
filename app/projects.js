@@ -8,8 +8,16 @@ const projectsCount = document.getElementById("projects-count");
 const defaultRatioSelect = document.getElementById("default-ratio");
 const defaultFpsSelect = document.getElementById("default-fps");
 
+const newProjModal = document.getElementById("new-project-modal");
+const newProjNameInput = document.getElementById("new-proj-name");
+const newProjRatioSelect = document.getElementById("new-proj-ratio");
+const newProjResSelect = document.getElementById("new-proj-resolution");
+const newProjFpsSelect = document.getElementById("new-proj-fps");
+const newProjColorSelect = document.getElementById("new-proj-color");
+
 let projectsList = [];
 let activeProjectId = null;
+let isModifyingProject = false;
 
 function loadProjects() {
   try {
@@ -24,12 +32,121 @@ function saveProjects() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(projectsList));
   } catch (err) {
-    // Ignore storage quota errors
+    // Ignore storage errors
   }
 }
 
 function formatNow() {
   return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+function applyAspectRatio(ratioStr) {
+  const canvas = document.getElementById("preview-canvas");
+  if (!canvas) return;
+  const map = {
+    "16:9": "16 / 9",
+    "9:16": "9 / 16",
+    "1:1": "1 / 1",
+    "4:5": "4 / 5"
+  };
+  canvas.style.aspectRatio = map[ratioStr] || "16 / 9";
+}
+
+function openNewProjectModal(modifyExisting = false) {
+  isModifyingProject = modifyExisting;
+  const modalTitle = newProjModal?.querySelector(".modal-header h3");
+  const confirmBtn = document.getElementById("confirm-new-proj-btn");
+
+  if (modifyExisting && activeProjectId) {
+    const current = projectsList.find((p) => p.id === activeProjectId);
+    if (current) {
+      if (modalTitle) modalTitle.textContent = "Modify Project Settings";
+      if (confirmBtn) confirmBtn.textContent = "Save Changes";
+      if (newProjNameInput) newProjNameInput.value = current.name;
+      if (newProjRatioSelect) newProjRatioSelect.value = current.ratio;
+      if (newProjResSelect) newProjResSelect.value = current.resolution || "1080p";
+      if (newProjFpsSelect) newProjFpsSelect.value = String(current.fps || 30);
+      if (newProjColorSelect) newProjColorSelect.value = current.colorSpace || "Rec. 709";
+    }
+  } else {
+    if (modalTitle) modalTitle.textContent = "Create New Project";
+    if (confirmBtn) confirmBtn.textContent = "Create Project";
+    if (newProjNameInput) newProjNameInput.value = `pokite Project ${projectsList.length + 1}`;
+    if (newProjRatioSelect && defaultRatioSelect) newProjRatioSelect.value = defaultRatioSelect.value;
+    if (newProjResSelect) newProjResSelect.value = "1080p";
+    if (newProjFpsSelect && defaultFpsSelect) newProjFpsSelect.value = defaultFpsSelect.value;
+    if (newProjColorSelect) newProjColorSelect.value = "Rec. 709";
+  }
+
+  if (newProjModal) newProjModal.style.display = "grid";
+  newProjNameInput?.focus();
+}
+
+function closeNewProjectModal() {
+  if (newProjModal) newProjModal.style.display = "none";
+  isModifyingProject = false;
+}
+
+function submitNewProjectModal() {
+  const name = (newProjNameInput?.value || "").trim() || `pokite Project ${projectsList.length + 1}`;
+  const ratio = newProjRatioSelect?.value || "16:9";
+  const resolution = newProjResSelect?.value || "1080p";
+  const fps = newProjFpsSelect?.value || "30";
+  const colorSpace = newProjColorSelect?.value || "Rec. 709";
+
+  if (isModifyingProject && activeProjectId) {
+    const existing = projectsList.find((p) => p.id === activeProjectId);
+    if (existing) {
+      existing.name = name;
+      existing.ratio = ratio;
+      existing.resolution = resolution;
+      existing.fps = fps;
+      existing.colorSpace = colorSpace;
+      existing.updatedAt = `Today, ${formatNow()}`;
+      saveProjects();
+      renderProjectsGrid();
+      syncEditorHeader(existing);
+    }
+    closeNewProjectModal();
+    return;
+  }
+
+  const proj = {
+    id: `proj_${Date.now()}`,
+    name,
+    ratio,
+    resolution,
+    fps,
+    colorSpace,
+    updatedAt: `Today, ${formatNow()}`
+  };
+
+  projectsList.unshift(proj);
+  saveProjects();
+  renderProjectsGrid();
+  closeNewProjectModal();
+  openProject(proj.id, true);
+}
+
+function syncEditorHeader(proj) {
+  const titleEl = document.getElementById("active-project-name");
+  const tagEl = document.getElementById("player-ratio-tag");
+  const thumbBadge = document.getElementById("export-thumb-label");
+  const resSelect = document.getElementById("export-resolution");
+  const fpsSelect = document.getElementById("export-fps");
+
+  if (titleEl) titleEl.textContent = proj.name;
+  if (tagEl) tagEl.textContent = `${proj.ratio} • ${proj.resolution || "1080p"} • ${proj.fps} FPS`;
+  if (thumbBadge) thumbBadge.textContent = `${proj.ratio} • FREE EXPORT`;
+  if (resSelect && proj.resolution) {
+    const match = Array.from(resSelect.options).find((o) => o.value.startsWith(proj.resolution));
+    if (match) resSelect.value = match.value;
+  }
+  if (fpsSelect && proj.fps) {
+    const matchFps = Array.from(fpsSelect.options).find((o) => o.value.startsWith(String(proj.fps)));
+    if (matchFps) fpsSelect.value = matchFps.value;
+  }
+  applyAspectRatio(proj.ratio);
 }
 
 function renderProjectsGrid() {
@@ -45,7 +162,7 @@ function renderProjectsGrid() {
   emptyState.style.display = "none";
   projectsGrid.innerHTML = projectsList.map((proj) => `
     <div class="project-card" data-id="${proj.id}">
-      <div class="project-thumb" data-open-id="${proj.id}">${proj.ratio} • ${proj.fps} FPS</div>
+      <div class="project-thumb" data-open-id="${proj.id}">${proj.ratio} • ${proj.resolution || "1080p"} • ${proj.fps} FPS</div>
       <div>
         <div class="project-name" data-open-id="${proj.id}">${proj.name}</div>
         <div class="project-meta">Updated ${proj.updatedAt}</div>
@@ -59,7 +176,7 @@ function renderProjectsGrid() {
 
   projectsGrid.querySelectorAll("[data-open-id]").forEach((el) => {
     el.addEventListener("click", () => {
-      openProject(el.getAttribute("data-open-id"));
+      openProject(el.getAttribute("data-open-id"), false);
     });
   });
 
@@ -74,53 +191,21 @@ function renderProjectsGrid() {
   });
 }
 
-function applyAspectRatio(ratioStr) {
-  const canvas = document.getElementById("preview-canvas");
-  if (!canvas) return;
-  const map = {
-    "16:9": "16 / 9",
-    "9:16": "9 / 16",
-    "1:1": "1 / 1",
-    "4:5": "4 / 5"
-  };
-  canvas.style.aspectRatio = map[ratioStr] || "16 / 9";
-}
-
-function createAndOpenProject() {
-  const ratio = defaultRatioSelect ? defaultRatioSelect.value : "16:9";
-  const fps = defaultFpsSelect ? defaultFpsSelect.value : "30";
-  const proj = {
-    id: `proj_${Date.now()}`,
-    name: `pokite Project ${projectsList.length + 1}`,
-    ratio,
-    fps,
-    updatedAt: `Today, ${formatNow()}`
-  };
-
-  projectsList.unshift(proj);
-  saveProjects();
-  renderProjectsGrid();
-  openProject(proj.id);
-}
-
-function openProject(projectId) {
+function openProject(projectId, isFresh) {
   const proj = projectsList.find((p) => p.id === projectId);
   if (!proj || !homeView || !editorView) return;
 
   activeProjectId = proj.id;
-  const titleEl = document.getElementById("active-project-name");
-  const tagEl = document.getElementById("player-ratio-tag");
-  const thumbBadge = document.getElementById("export-thumb-label");
-
-  if (titleEl) titleEl.textContent = proj.name;
-  if (tagEl) tagEl.textContent = `${proj.ratio} • ${proj.fps} FPS`;
-  if (thumbBadge) thumbBadge.textContent = `${proj.ratio} • FREE EXPORT`;
-  applyAspectRatio(proj.ratio);
+  syncEditorHeader(proj);
 
   if (typeof EDITOR_STATE !== "undefined") {
-    EDITOR_STATE.tracks = { video: [], overlay: [], audio: [] };
-    EDITOR_STATE.playhead = 0;
-    EDITOR_STATE.selectedClipId = null;
+    if (isFresh) {
+      EDITOR_STATE.tracks = { video: [], overlay: [], audio: [] };
+      EDITOR_STATE.markers = [];
+      EDITOR_STATE.keyframes = [];
+      EDITOR_STATE.playhead = 0;
+      EDITOR_STATE.selectedClipId = null;
+    }
     if (typeof renderAllEditor === "function") {
       renderAllEditor();
     }
@@ -145,9 +230,17 @@ function backToHome() {
   renderProjectsGrid();
 }
 
-document.getElementById("create-project-btn")?.addEventListener("click", createAndOpenProject);
-document.getElementById("quick-new-project-btn")?.addEventListener("click", createAndOpenProject);
+document.getElementById("create-project-btn")?.addEventListener("click", () => openNewProjectModal(false));
+document.getElementById("quick-new-project-btn")?.addEventListener("click", () => openNewProjectModal(false));
+document.getElementById("modify-project-btn")?.addEventListener("click", () => openNewProjectModal(true));
+document.getElementById("close-new-proj-btn")?.addEventListener("click", closeNewProjectModal);
+document.getElementById("cancel-new-proj-btn")?.addEventListener("click", closeNewProjectModal);
+document.getElementById("confirm-new-proj-btn")?.addEventListener("click", submitNewProjectModal);
 document.getElementById("back-to-home-btn")?.addEventListener("click", backToHome);
+
+newProjModal?.addEventListener("click", (e) => {
+  if (e.target === newProjModal) closeNewProjectModal();
+});
 
 defaultRatioSelect?.addEventListener("change", () => {
   applyAspectRatio(defaultRatioSelect.value);
