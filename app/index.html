@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pokite - Free Video Editor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-body">
+  <!-- HOME / PROJECTS VIEW -->
+  <div id="home-view" class="hub-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="app-icon-box" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <rect x="3" y="3" width="26" height="26" rx="7" fill="#16b852" />
+            <polygon points="13,10 23,16 13,22" fill="#050806" />
+          </svg>
+        </div>
+        <span class="sidebar-title">pokite</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-section="home">
+          <span class="nav-dot"></span>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-item" id="quick-new-project-btn">
+          <span class="nav-dot"></span>
+          <span>New Project</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="free-badge">100% FREE EDITION</span>
+        <span class="version-label">Version: 1.0.0</span>
+      </div>
+    </aside>
+
+    <main class="hub-main">
+      <header class="hub-topbar">
+        <div class="ratio-bar">
+          <label for="default-ratio" class="ratio-label">Choose Ratio</label>
+          <select id="default-ratio" class="select-control">
+            <option value="16:9" selected>16:9 — Landscape (YouTube)</option>
+            <option value="9:16">9:16 — Vertical (TikTok / Reels)</option>
+            <option value="1:1">1:1 — Square (Social Post)</option>
+            <option value="4:5">4:5 — Portrait Feed</option>
+          </select>
+
+          <select id="default-fps" class="select-control" aria-label="Frame rate">
+            <option value="30" selected>30 FPS</option>
+            <option value="60">60 FPS</option>
+            <option value="24">24 FPS</option>
+          </select>
+        </div>
+
+        <div class="autosave-pill" id="hub-autosave-status">All projects auto-saved</div>
+      </header>
+
+      <section class="create-banner-wrap">
+        <div class="hub-creature-box" aria-hidden="true">
+          <div class="pokite-pixel-buddy"></div>
+          <div class="buddy-ground-glow"></div>
+        </div>
+
+        <button type="button" id="create-project-btn" class="create-banner">
+          <span class="create-plus">+</span>
+          <span class="create-text">Let's create a new video</span>
+          <span class="create-sub">Multi-track timeline, keyframes, effects, stickers &amp; free export</span>
+        </button>
+      </section>
+
+      <section class="drafts-section">
+        <div class="drafts-header">
+          <h2>My Projects</h2>
+          <span id="projects-count" class="count-tag">0 projects</span>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+
+        <div id="empty-projects-state" class="empty-state">
+          <div class="empty-icon">🎬</div>
+          <h3>No projects yet</h3>
+          <p>Click "Let's create a new video" above to start editing for free.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- EDITOR VIEW (READY FOR NEXT STEP) -->
+  <div id="editor-view" class="editor-shell" style="display: none;">
+    <header class="editor-topbar">
+      <div class="editor-left-group">
+        <button type="button" id="back-to-home-btn" class="btn-ghost">← Projects</button>
+        <span id="active-project-name" class="active-project-title">Untitled Project</span>
+        <span id="active-project-meta" class="meta-badge">16:9 • 30 FPS</span>
+        <span class="autosave-status">● Project Auto-saved</span>
+      </div>
+
+      <div class="editor-right-group">
+        <button type="button" id="open-export-btn" class="btn-export">Export</button>
+      </div>
+    </header>
+
+    <div class="editor-placeholder-notice">
+      <strong>Editor Workspace Ready</strong>
+      <p>
+        Project <span id="notice-project-title"></span> is loaded. Next step connects the full Media, Audio, Text,
+        Transitions, Stickers, Effects, Filters, Keyframes, and Multi-track Timeline.
+      </p>
+    </div>
+  </div>
+
+  <script src="projects.js"></script>
+</body>
+</html>
