@@ -19,6 +19,7 @@
       "app/**/*"
     ],
     "win": {
+      "icon": "app/favicones.png",
       "target": [
         {
           "target": "nsis",
