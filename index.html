@@ -4,13 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>pokite - Free Video Editor for Desktop</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080e0a'/%3E%3Cpath d='M16 18h32v28H16z' fill='%2316b852'/%3E%3Cpolygon points='27,23 43,32 27,41' fill='%23050806'/%3E%3C/svg%3E"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
-        <span class="brand-dot"></span>
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="26" height="26">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="#0d2416" stroke="#22e56b" stroke-width="2" />
+            <path d="M12 11h12l5 7-5 7H12l-5-7 5-7z" fill="#22e56b" />
+            <polygon points="16,14 24,18 16,22" fill="#050806" />
+          </svg>
+        </span>
         <span class="brand-title">pokite</span>
       </a>
 
@@ -28,8 +39,29 @@
       <div class="pill">100% FREE • NO WATERMARK • NO PRO LOCKS</div>
 
       <div id="download-hub" class="center-stage">
-        <div class="mascot-stage" aria-hidden="true">
-          <div class="pokite-creature"></div>
+        <div class="mascot-stage" aria-label="pokite animated buddy">
+          <div class="pokite-buddy-card">
+            <div class="buddy-ears">
+              <span></span>
+              <span></span>
+            </div>
+            <div class="buddy-head">
+              <span class="buddy-cheek left"></span>
+              <span class="buddy-eye left"></span>
+              <span class="buddy-mouth"></span>
+              <span class="buddy-eye right"></span>
+              <span class="buddy-cheek right"></span>
+            </div>
+            <div class="buddy-body">
+              <span class="buddy-arm left"></span>
+              <span class="buddy-chest-bar"></span>
+              <span class="buddy-arm right"></span>
+            </div>
+            <div class="buddy-feet">
+              <span></span>
+              <span></span>
+            </div>
+          </div>
           <div class="creature-shadow"></div>
         </div>
 
@@ -44,7 +76,7 @@
             href="https://github.com/pokite/pokite/releases/latest"
             class="btn-neon-main"
           >
-            Download pokite (.exe / AppImage)
+            Download pokite (.exe)
           </a>
           <span class="sub-hint">Free desktop installer • Ready for creators worldwide</span>
         </div>
