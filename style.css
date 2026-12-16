@@ -296,3 +296,28 @@ h1 {
     gap: 14px;
   }
 }
+.mascot-frame {
+  width: 164px !important;
+  height: 164px !important;
+  max-width: 164px !important;
+  border-radius: 24px;
+  padding: 10px;
+  background: linear-gradient(160deg, rgba(34, 229, 107, 0.16), rgba(12, 20, 15, 0.95));
+  border: 1px solid rgba(34, 229, 107, 0.35);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(34, 229, 107, 0.16);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto 22px !important;
+  overflow: hidden;
+}
+
+.mascot-frame .mascot-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 16px;
+  display: block !important;
+}
