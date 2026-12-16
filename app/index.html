@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>pokite - Free Video Editor</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="editor.css" />
 </head>
 <body class="app-body">
   <!-- HOME / PROJECTS VIEW -->
@@ -42,10 +43,10 @@
         <div class="ratio-bar">
           <label for="default-ratio" class="ratio-label">Choose Ratio</label>
           <select id="default-ratio" class="select-control">
-            <option value="16:9" selected>16:9 — Landscape (YouTube)</option>
-            <option value="9:16">9:16 — Vertical (TikTok / Reels)</option>
-            <option value="1:1">1:1 — Square (Social Post)</option>
-            <option value="4:5">4:5 — Portrait Feed</option>
+            <option value="16:9" selected>16:9 — Landscape</option>
+            <option value="9:16">9:16 — For TikTok</option>
+            <option value="1:1">1:1 — Square</option>
+            <option value="4:5">4:5 — Portrait</option>
           </select>
 
           <select id="default-fps" class="select-control" aria-label="Frame rate">
@@ -67,13 +68,13 @@
         <button type="button" id="create-project-btn" class="create-banner">
           <span class="create-plus">+</span>
           <span class="create-text">Let's create a new video</span>
-          <span class="create-sub">Multi-track timeline, keyframes, effects, stickers &amp; free export</span>
+          <span class="create-sub">All tools, effects, stickers, fonts, keyframes &amp; exports included free</span>
         </button>
       </section>
 
       <section class="drafts-section">
         <div class="drafts-header">
-          <h2>My Projects</h2>
+          <h2>My Drafts</h2>
           <span id="projects-count" class="count-tag">0 projects</span>
         </div>
 
@@ -81,21 +82,27 @@
 
         <div id="empty-projects-state" class="empty-state">
           <div class="empty-icon">🎬</div>
-          <h3>No projects yet</h3>
+          <h3>No drafts yet.</h3>
           <p>Click "Let's create a new video" above to start editing for free.</p>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- EDITOR VIEW (READY FOR NEXT STEP) -->
+  <!-- FULL EDITOR WORKSPACE -->
   <div id="editor-view" class="editor-shell" style="display: none;">
     <header class="editor-topbar">
       <div class="editor-left-group">
-        <button type="button" id="back-to-home-btn" class="btn-ghost">← Projects</button>
-        <span id="active-project-name" class="active-project-title">Untitled Project</span>
-        <span id="active-project-meta" class="meta-badge">16:9 • 30 FPS</span>
-        <span class="autosave-status">● Project Auto-saved</span>
+        <button type="button" id="back-to-home-btn" class="btn-ghost">← Home</button>
+        <div class="mini-brand">
+          <span class="mini-icon">▶</span>
+          <span>pokite</span>
+        </div>
+        <span class="autosave-status" id="editor-autosave-label">✓ Project auto-saved</span>
+      </div>
+
+      <div class="editor-center-group">
+        <span id="active-project-name" class="active-project-title">pokite Project 1</span>
       </div>
 
       <div class="editor-right-group">
@@ -103,15 +110,179 @@
       </div>
     </header>
 
-    <div class="editor-placeholder-notice">
-      <strong>Editor Workspace Ready</strong>
-      <p>
-        Project <span id="notice-project-title"></span> is loaded. Next step connects the full Media, Audio, Text,
-        Transitions, Stickers, Effects, Filters, Keyframes, and Multi-track Timeline.
-      </p>
+    <div class="editor-upper-grid">
+      <!-- LEFT PANEL: MEDIA / AUDIO / TEXT / TRANSITIONS / STICKERS / EFFECTS / FILTERS -->
+      <aside class="left-panel">
+        <div class="tool-tabs" id="left-tabs">
+          <button type="button" class="tab-btn active" data-tab="media">Media</button>
+          <button type="button" class="tab-btn" data-tab="audio">Audio</button>
+          <button type="button" class="tab-btn" data-tab="text">Text</button>
+          <button type="button" class="tab-btn" data-tab="transitions">Transitions</button>
+          <button type="button" class="tab-btn" data-tab="stickers">Stickers</button>
+          <button type="button" class="tab-btn" data-tab="effects">Effects</button>
+          <button type="button" class="tab-btn" data-tab="filters">Filters</button>
+        </div>
+
+        <div id="left-tab-content" class="left-tab-body"></div>
+      </aside>
+
+      <!-- CENTER PANEL: PLAYER -->
+      <section class="center-player">
+        <div class="player-header">
+          <span>Player</span>
+          <span id="player-ratio-tag" class="player-tag">16:9 • 30 FPS</span>
+        </div>
+
+        <div class="player-stage-wrap">
+          <div id="preview-canvas" class="preview-canvas">
+            <video id="preview-video" playsinline></video>
+            <div id="preview-overlay-layer" class="preview-overlay-layer"></div>
+            <div id="player-empty-hint" class="player-empty-hint">
+              <div class="plus-circle">+</div>
+              <p>Import media from the left panel or add text &amp; stickers to preview</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <span id="timecode-display" class="timecode">00:00.00 / 00:30.00</span>
+          <button type="button" id="play-pause-btn" class="play-btn" title="Play / Pause">▶</button>
+          <button type="button" id="fullscreen-btn" class="icon-btn" title="Fullscreen">⛶</button>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: INSPECTOR (VIDEO / AUDIO / COLOR / ANIMATION / SPEED / TEXT) -->
+      <aside class="right-panel">
+        <div class="inspector-tabs" id="inspector-tabs">
+          <button type="button" class="insp-tab active" data-insp="video">Video</button>
+          <button type="button" class="insp-tab" data-insp="audio">Audio</button>
+          <button type="button" class="insp-tab" data-insp="color">Color</button>
+          <button type="button" class="insp-tab" data-insp="animation">Animation</button>
+          <button type="button" class="insp-tab" data-insp="speed">Speed</button>
+          <button type="button" class="insp-tab" data-insp="text">Text</button>
+        </div>
+
+        <div id="inspector-body" class="inspector-body"></div>
+
+        <div class="inspector-footer">
+          <button type="button" id="add-keyframe-btn" class="btn-secondary-sm">◆ Keyframe</button>
+          <button type="button" id="reset-props-btn" class="btn-secondary-sm">Reset</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- TIMELINE TOOLBAR -->
+    <div class="timeline-toolbar">
+      <div class="tl-tools-left">
+        <button type="button" id="tl-undo-btn" class="tl-btn" title="Undo">↶</button>
+        <button type="button" id="tl-redo-btn" class="tl-btn" title="Redo">↷</button>
+        <button type="button" id="tl-split-btn" class="tl-btn" title="Split clip">✂ Split</button>
+        <button type="button" id="tl-delete-btn" class="tl-btn" title="Delete clip">🗑 Delete</button>
+      </div>
+
+      <div class="tl-tools-right">
+        <span id="keyframe-count-label" class="kf-pill">Keyframes: 0</span>
+        <button type="button" id="zoom-out-btn" class="tl-btn">−</button>
+        <span id="zoom-label" class="zoom-label">100%</span>
+        <button type="button" id="zoom-in-btn" class="tl-btn">+</button>
+      </div>
+    </div>
+
+    <!-- MULTI-TRACK TIMELINE -->
+    <section class="timeline-area" id="timeline-area">
+      <div class="timeline-ruler-row">
+        <div class="track-header-spacer">Tracks</div>
+        <div id="timeline-ruler" class="timeline-ruler">
+          <div id="playhead-line" class="playhead-line"></div>
+        </div>
+      </div>
+
+      <div id="timeline-tracks" class="timeline-tracks"></div>
+    </section>
+  </div>
+
+  <!-- RIGHT-CLICK CONTEXT MENU ON TIMELINE -->
+  <div id="context-menu" class="context-menu" style="display: none;">
+    <button type="button" data-ctx="copy">Copy <kbd>Ctrl+C</kbd></button>
+    <button type="button" data-ctx="cut">Cut <kbd>Ctrl+X</kbd></button>
+    <button type="button" data-ctx="paste">Paste <kbd>Ctrl+V</kbd></button>
+    <div class="ctx-divider"></div>
+    <button type="button" data-ctx="split">Split <kbd>Ctrl+B</kbd></button>
+    <button type="button" data-ctx="extract-audio">Extract audio</button>
+    <button type="button" data-ctx="generate-subtitles">Generate Subtitles</button>
+    <div class="ctx-divider"></div>
+    <button type="button" class="danger" data-ctx="delete">Delete <kbd>Del</kbd></button>
+  </div>
+
+  <!-- EXPORT VIDEO MODAL -->
+  <div id="export-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Export Video</h3>
+        <button type="button" id="close-export-btn" class="close-x">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="export-preview-box">
+          <div id="export-thumb-label" class="export-thumb-badge">16:9 • FREE EXPORT</div>
+          <div id="export-summary-text" class="export-summary">Ready to export with zero watermark.</div>
+        </div>
+
+        <div class="export-form">
+          <label class="field-row">
+            <span>Video Name</span>
+            <input type="text" id="export-name" value="pokite_video" />
+          </label>
+
+          <label class="field-row">
+            <span>Export to</span>
+            <input type="text" id="export-path" value="C:/Users/pokite/Videos" />
+          </label>
+
+          <label class="field-row">
+            <span>Format</span>
+            <select id="export-format">
+              <option value="mp4" selected>mp4</option>
+              <option value="mov">mov</option>
+              <option value="webm">webm</option>
+            </select>
+          </label>
+
+          <label class="field-row">
+            <span>Resolution</span>
+            <select id="export-resolution">
+              <option value="1080p (Full HD)" selected>1080p (Full HD)</option>
+              <option value="720p (HD)">720p (HD)</option>
+              <option value="480p (Video Draft)">480p (Video Draft)</option>
+            </select>
+          </label>
+
+          <label class="field-row">
+            <span>Frame Rate</span>
+            <select id="export-fps">
+              <option value="30 fps" selected>30 fps</option>
+              <option value="60 fps">60 fps</option>
+              <option value="24 fps">24 fps</option>
+            </select>
+          </label>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="export-audio-check" checked />
+            <span>Export Audio</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="export-status-msg" class="export-status" style="display: none;"></div>
+
+      <div class="modal-footer">
+        <button type="button" id="cancel-export-btn" class="btn-ghost">Cancel</button>
+        <button type="button" id="confirm-export-btn" class="btn-export">Export</button>
+      </div>
     </div>
   </div>
 
   <script src="projects.js"></script>
+  <script src="editor.js"></script>
 </body>
 </html>
