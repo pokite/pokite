@@ -1,0 +1,314 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #050806;
+  --surface: #0c120e;
+  --surface-2: #111914;
+  --line: #1d2b22;
+  --ink: #f4f8f5;
+  --muted: #95a59b;
+  --neon: #22e56b;
+  --neon-dark: #16b852;
+  --neon-glow: rgba(34, 229, 107, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(34, 229, 107, 0.14), transparent 46%),
+    radial-gradient(circle at 80% 80%, rgba(22, 184, 82, 0.08), transparent 40%),
+    var(--bg);
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.topbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(5, 8, 6, 0.82);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar-inner {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+}
+
+.brand-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--neon);
+  box-shadow: 0 0 14px var(--neon-glow);
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover {
+  color: var(--neon);
+}
+
+.btn-outline-green {
+  text-decoration: none;
+  color: var(--neon);
+  border: 1px solid rgba(34, 229, 107, 0.45);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline-green:hover {
+  background: var(--neon);
+  color: #041108;
+}
+
+.hero {
+  padding: 54px 0 64px;
+}
+
+.hero-box {
+  text-align: center;
+}
+
+.pill {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--neon);
+  background: rgba(34, 229, 107, 0.1);
+  border: 1px solid rgba(34, 229, 107, 0.28);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.center-stage {
+  max-width: 680px;
+  margin: 0 auto 52px;
+  padding: 36px 24px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(17, 25, 20, 0.86), rgba(10, 15, 12, 0.94));
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(34, 229, 107, 0.06);
+}
+
+/* Animated Mascot Above Download Button */
+.mascot-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.pokite-creature {
+  width: 6px;
+  height: 6px;
+  color: var(--neon);
+  transform: translateX(-24px);
+  animation: pokiteBounce 2.2s ease-in-out infinite;
+  box-shadow:
+    12px 0 0 currentColor,
+    36px 0 0 currentColor,
+    6px 6px 0 currentColor,
+    42px 6px 0 currentColor,
+    6px 12px 0 currentColor,
+    12px 12px 0 currentColor,
+    18px 12px 0 currentColor,
+    24px 12px 0 currentColor,
+    30px 12px 0 currentColor,
+    36px 12px 0 currentColor,
+    42px 12px 0 currentColor,
+    0 18px 0 currentColor,
+    6px 18px 0 currentColor,
+    18px 18px 0 currentColor,
+    24px 18px 0 currentColor,
+    30px 18px 0 currentColor,
+    42px 18px 0 currentColor,
+    48px 18px 0 currentColor,
+    0 24px 0 currentColor,
+    6px 24px 0 currentColor,
+    12px 24px 0 currentColor,
+    18px 24px 0 currentColor,
+    24px 24px 0 currentColor,
+    30px 24px 0 currentColor,
+    36px 24px 0 currentColor,
+    42px 24px 0 currentColor,
+    48px 24px 0 currentColor,
+    6px 30px 0 currentColor,
+    12px 30px 0 currentColor,
+    18px 30px 0 currentColor,
+    24px 30px 0 currentColor,
+    30px 30px 0 currentColor,
+    36px 30px 0 currentColor,
+    42px 30px 0 currentColor,
+    12px 36px 0 currentColor,
+    36px 36px 0 currentColor;
+  margin-bottom: 48px;
+}
+
+.creature-shadow {
+  width: 64px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(34, 229, 107, 0.25);
+  filter: blur(4px);
+  animation: shadowPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pokiteBounce {
+  0%, 100% {
+    transform: translate(-24px, 0px);
+  }
+  50% {
+    transform: translate(-24px, -9px);
+  }
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(0.78);
+    opacity: 0.22;
+  }
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 26px;
+  font-size: 1rem;
+}
+
+.cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-neon-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: var(--neon);
+  color: #041208;
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 15px 30px;
+  border-radius: 14px;
+  box-shadow: 0 0 28px var(--neon-glow);
+  transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-neon-main:hover {
+  background: var(--neon-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(34, 229, 107, 0.5);
+}
+
+.sub-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.dl-feedback {
+  margin-top: 14px;
+  min-height: 22px;
+  font-size: 0.9rem;
+  color: var(--neon);
+}
+
+.mini-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  text-align: left;
+}
+
+.feat-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.feat-item strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.98rem;
+}
+
+.feat-item span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 760px) {
+  .nav {
+    display: none;
+  }
+
+  .mini-features {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-neon-main {
+    width: 100%;
+  }
+}
