@@ -109,7 +109,7 @@ function pushHistory() {
     keyframes: EDITOR_STATE.keyframes,
     markers: EDITOR_STATE.markers
   }));
-  if (EDITOR_STATE.history.length > 35) EDITOR_STATE.history.shift();
+  if (EDITOR_STATE.history.length > 40) EDITOR_STATE.history.shift();
 }
 
 function addClip(trackType, clipData) {
@@ -156,15 +156,15 @@ function renderLeftTab() {
         <input type="file" id="media-file-input" accept="video/*,image/*,audio/*" multiple hidden />
         <button type="button" id="choose-media-btn" class="btn-choose-file">Import Media</button>
       </div>
-      <div class="prop-label-row"><span>Sample Clips (Click or Add)</span></div>
+      <div class="prop-label-row"><span>Quick Timeline Clips</span></div>
       <div class="asset-grid-2">
-        <div class="asset-tile" data-sample-video="Intro Clip" data-kind="video">
+        <div class="asset-tile" data-sample-video="Main Clip" data-kind="video">
           <div class="tile-preview">▶ MP4</div>
-          <div class="tile-label">Intro Clip (6s)</div>
+          <div class="tile-label">Main Clip (6s)</div>
         </div>
-        <div class="asset-tile" data-sample-video="B-Roll Scene" data-kind="image">
+        <div class="asset-tile" data-sample-video="B-Roll Frame" data-kind="image">
           <div class="tile-preview">🖼 IMG</div>
-          <div class="tile-label">B-Roll Scene (5s)</div>
+          <div class="tile-label">B-Roll Frame (5s)</div>
         </div>
       </div>
     `;
@@ -199,7 +199,7 @@ function renderLeftTab() {
 
   if (tab === "audio") {
     leftTabContent.innerHTML = `
-      <div class="prop-label-row"><span>Free Music &amp; Sound Effects</span></div>
+      <div class="prop-label-row"><span>Audio &amp; Sound Effects</span></div>
       <div class="asset-grid-2">
         <div class="asset-tile" data-audio="Synth Pulse">
           <div class="tile-preview">♪ 120 BPM</div>
@@ -229,7 +229,7 @@ function renderLeftTab() {
 
   if (tab === "text") {
     leftTabContent.innerHTML = `
-      <div class="prop-label-row"><span>Text Templates &amp; Titles</span></div>
+      <div class="prop-label-row"><span>Text Templates</span></div>
       <div class="asset-grid-2">
         ${TEXT_TEMPLATES.map((t) => `
           <div class="asset-tile" data-text="${t.text}" data-style="${t.style}">
@@ -254,10 +254,10 @@ function renderLeftTab() {
   if (tab === "captions") {
     leftTabContent.innerHTML = `
       <div class="import-dropzone">
-        <p>Generate timed captions on the timeline and edit text in the right panel</p>
+        <p>Add timed captions to the overlay track and customize font, color &amp; size on the right</p>
         <div class="prop-group">
-          <div class="prop-label-row"><span>Caption Sample Text</span></div>
-          <input type="text" id="caption-draft-input" class="prop-input" value="Welcome to pokite video editor" />
+          <div class="prop-label-row"><span>Caption Text</span></div>
+          <input type="text" id="caption-draft-input" class="prop-input" value="pokite Video Captions" />
         </div>
         <button type="button" id="generate-captions-btn" class="btn-choose-file">Generate Captions</button>
       </div>
@@ -527,7 +527,6 @@ function renderTimeline() {
   document.getElementById("zoom-label").textContent = `${Math.round(EDITOR_STATE.zoom * 100)}%`;
   document.getElementById("keyframe-count-label").textContent = `Keyframes: ${EDITOR_STATE.keyframes.length}`;
 
-  // Drag clip to move along timeline
   timelineTracks.querySelectorAll("[data-clip-id]").forEach((el) => {
     if (el.classList.contains("trim-handle")) return;
 
@@ -568,7 +567,6 @@ function renderTimeline() {
     });
   });
 
-  // Drag left/right trim handles
   timelineTracks.querySelectorAll(".trim-handle").forEach((handle) => {
     handle.addEventListener("mousedown", (e) => {
       e.stopPropagation();
@@ -927,6 +925,12 @@ document.addEventListener("keydown", (e) => {
   } else if ((e.ctrlKey || e.metaKey) && (e.key === "b" || e.key === "B")) {
     e.preventDefault();
     splitSelectedClip();
+  } else if ((e.ctrlKey || e.metaKey) && (e.key === "=" || e.key === "+")) {
+    e.preventDefault();
+    document.getElementById("zoom-in-btn")?.click();
+  } else if ((e.ctrlKey || e.metaKey) && e.key === "-") {
+    e.preventDefault();
+    document.getElementById("zoom-out-btn")?.click();
   } else if (e.key === "Delete") {
     document.getElementById("tl-delete-btn")?.click();
   }
