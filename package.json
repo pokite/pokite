@@ -1,44 +1,37 @@
 {
   "name": "pokite",
+  "productName": "pokite",
   "version": "1.0.0",
-  "description": "pokite - Free Video Editor for Desktop",
+  "description": "pokite Free Video Editor for Desktop",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win nsis --publish never"
+    "build": "electron-builder --win"
   },
   "build": {
     "appId": "com.pokite.editor",
     "productName": "pokite",
-    "directories": {
-      "output": "dist"
-    },
     "files": [
+      "app/**/*",
+      "favicones.png",
       "main.js",
-      "package.json",
-      "app/**/*"
+      "package.json"
     ],
     "win": {
-      "icon": "app/favicones.png",
       "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        }
+        "nsis"
       ],
-      "artifactName": "pokite-Setup.${ext}"
+      "icon": "favicones.png"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "installerIcon": "favicones.png",
+      "uninstallerIcon": "favicones.png"
     }
   },
   "devDependencies": {
     "electron": "^33.0.0",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.0.0"
   }
 }
