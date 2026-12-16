@@ -1,0 +1,169 @@
+:root {
+  --bg-main: #060a08;
+  --bg-panel: #0c130f;
+  --bg-card: #111b15;
+  --bg-hover: #17261d;
+  --border-subtle: #1f3327;
+  --accent: #22e56b;
+  --accent-soft: rgba(34, 229, 107, 0.14);
+  --accent-glow: rgba(34, 229, 107, 0.32);
+  --text-main: #f3fff7;
+  --text-muted: #95b09f;
+}
+
+body.app-body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.app-icon-box,
+.mini-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+}
+
+.app-icon-box {
+  width: 34px;
+  height: 34px;
+}
+
+.mini-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.app-icon-box img,
+.mini-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.btn-export,
+.btn-neon-main {
+  background: var(--accent);
+  color: #041108;
+  border: none;
+  font-weight: 700;
+}
+
+.btn-export:hover,
+.btn-neon-main:hover {
+  box-shadow: 0 0 18px var(--accent-glow);
+}
+
+.timeline-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-x: auto;
+}
+
+.tl-tools-left,
+.tl-tools-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tl-btn:hover,
+.tl-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tl-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-subtle);
+  margin: 0 3px;
+}
+
+.timeline-tracks {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.tl-clip {
+  background: linear-gradient(90deg, rgba(34, 229, 107, 0.24), rgba(34, 229, 107, 0.14));
+  border: 1px solid rgba(34, 229, 107, 0.55);
+  border-radius: 6px;
+  color: var(--text-main);
+}
+
+.tl-clip.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.tl-clip.audio-clip {
+  background: linear-gradient(90deg, rgba(24, 180, 120, 0.25), rgba(24, 180, 120, 0.12));
+  border-color: rgba(34, 229, 107, 0.45);
+}
+
+.tl-clip.overlay-clip {
+  background: linear-gradient(90deg, rgba(70, 235, 140, 0.25), rgba(34, 229, 107, 0.12));
+}
+
+.playhead-line {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.tl-marker {
+  position: absolute;
+  top: 4px;
+  width: 8px;
+  height: 12px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: translateX(-4px);
+}
+
+.align-guide.vertical {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.align-guide.horizontal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--accent);
+  pointer-events: none;
+}
