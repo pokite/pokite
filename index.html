@@ -8,12 +8,15 @@
   <link rel="shortcut icon" type="image/png" href="favicones.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body id="top">
+  <div class="ambient-glow glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand">
         <span class="brand-logo" aria-hidden="true">
-          <img src="favicones.png" alt="pokite logo" width="28" height="28" />
+          <img src="favicones.png" alt="pokite logo" width="32" height="32" onerror="this.style.display='none'" />
         </span>
         <span class="brand-title">pokite</span>
       </a>
@@ -27,40 +30,18 @@
     </div>
   </header>
 
-  <main id="top" class="hero">
+  <main class="hero">
     <div class="container hero-box">
-      <div class="pill">100% FREE • NO WATERMARK • NO PRO LOCKS</div>
+      <div class="pill">100% FREE DESKTOP STUDIO • NO WATERMARK</div>
 
-      <div id="download-hub" class="center-stage">
-        <div class="mascot-stage" aria-label="pokite animated buddy">
-          <div class="pokite-buddy-card">
-            <div class="buddy-ears">
-              <span></span>
-              <span></span>
-            </div>
-            <div class="buddy-head">
-              <span class="buddy-cheek left"></span>
-              <span class="buddy-eye left"></span>
-              <span class="buddy-mouth"></span>
-              <span class="buddy-eye right"></span>
-              <span class="buddy-cheek right"></span>
-            </div>
-            <div class="buddy-body">
-              <span class="buddy-arm left"></span>
-              <span class="buddy-chest-bar"></span>
-              <span class="buddy-arm right"></span>
-            </div>
-            <div class="buddy-feet">
-              <span></span>
-              <span></span>
-            </div>
-          </div>
-          <div class="creature-shadow"></div>
+      <section id="download-hub" class="center-stage">
+        <div class="hero-badge-ring">
+          <img src="favicones.png" alt="pokite" class="hero-logo-img" onerror="this.style.display='none'" />
         </div>
 
-        <h1>Edit Videos Like a Pro. Free Forever.</h1>
+        <h1>Edit Videos Smoothly. Free Forever.</h1>
         <p class="lead">
-          Download pokite desktop app for multi-track editing, keyframes, effects, stickers, filters, and clean exports.
+          Multi-track timeline, precision cutting, keyframes, transitions, text &amp; captions, color grading, and clean exports in one fast desktop app.
         </p>
 
         <div class="cta-wrap">
@@ -69,26 +50,58 @@
             href="https://github.com/pokite/pokite/releases/latest"
             class="btn-neon-main"
           >
-            Download pokite (.exe)
+            <span class="dl-icon" aria-hidden="true">↓</span>
+            <span>Download pokite (.exe)</span>
           </a>
-          <span class="sub-hint">Free desktop installer • Ready for creators worldwide</span>
+          <span class="sub-hint">Windows Desktop Installer • Free for creators</span>
         </div>
 
         <div id="dl-feedback" class="dl-feedback" role="status" aria-live="polite"></div>
-      </div>
+
+        <div class="workspace-mockup" aria-hidden="true">
+          <div class="mockup-bar">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="mockup-title">pokite Studio — Timeline &amp; Preview</span>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-col side">
+              <div class="mock-line w80"></div>
+              <div class="mock-box"></div>
+              <div class="mock-line w60"></div>
+            </div>
+            <div class="mockup-col center">
+              <div class="mock-screen">
+                <span class="mock-play">▶</span>
+              </div>
+            </div>
+            <div class="mockup-col side">
+              <div class="mock-line w70"></div>
+              <div class="mock-slider"></div>
+              <div class="mock-slider"></div>
+            </div>
+          </div>
+          <div class="mockup-timeline">
+            <div class="mock-clip main-clip">Main Video Track</div>
+            <div class="mock-clip fx-clip">Text / FX</div>
+            <div class="mock-clip aud-clip">Audio</div>
+          </div>
+        </div>
+      </section>
 
       <section id="highlights" class="mini-features">
         <div class="feat-item">
           <strong>Multi-Track Timeline</strong>
-          <span>Cut, split, keyframes, audio extraction, and subtitles.</span>
+          <span>Cut, split with scissors, trim left/right, zoom, and arrange clips with ease.</span>
         </div>
         <div class="feat-item">
-          <strong>Effects, Stickers &amp; Fonts</strong>
-          <span>Ready-to-use visual presets, styles, and color tools.</span>
+          <strong>Keyframes, Motion &amp; Color</strong>
+          <span>Animate scale, position, rotation, speed, filters, and color adjustments.</span>
         </div>
         <div class="feat-item">
-          <strong>Full Free Access</strong>
-          <span>Every tool and export preset unlocked from day one.</span>
+          <strong>Text, Captions &amp; Export</strong>
+          <span>Add titles, captions, stickers, transitions, and export clean videos.</span>
         </div>
       </section>
     </div>
