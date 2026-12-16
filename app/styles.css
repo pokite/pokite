@@ -15,6 +15,10 @@
   --green: #22e56b;
   --green-hover: #18c458;
   --green-soft: rgba(34, 229, 107, 0.14);
+  --suit: #5ce6c8;
+  --suit-dark: #145c4e;
+  --face: #ffe7c7;
+  --cheek: #ff7a8a;
 }
 
 body.app-body {
@@ -52,8 +56,8 @@ body.app-body {
 }
 
 .app-icon-box {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 10px;
   background: rgba(34, 229, 107, 0.12);
   border: 1px solid rgba(34, 229, 107, 0.35);
@@ -183,69 +187,68 @@ body.app-body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-left: 72px;
+  padding-left: 64px;
   margin-bottom: 10px;
 }
 
 .pokite-pixel-buddy {
-  width: 5px;
-  height: 5px;
-  color: var(--green);
-  animation: buddyFloat 2.1s ease-in-out infinite;
+  position: relative;
+  width: 68px;
+  height: 54px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 22px 22px, #091311 3.5px, transparent 4px),
+    radial-gradient(circle at 46px 22px, #091311 3.5px, transparent 4px),
+    linear-gradient(to bottom, var(--face) 0 34px, var(--suit) 34px 54px);
+  border: 3px solid var(--suit);
+  outline: 2.5px solid var(--suit-dark);
   box-shadow:
-    10px 0 0 currentColor,
-    30px 0 0 currentColor,
-    5px 5px 0 currentColor,
-    35px 5px 0 currentColor,
-    5px 10px 0 currentColor,
-    10px 10px 0 currentColor,
-    15px 10px 0 currentColor,
-    20px 10px 0 currentColor,
-    25px 10px 0 currentColor,
-    30px 10px 0 currentColor,
-    35px 10px 0 currentColor,
-    0 15px 0 currentColor,
-    5px 15px 0 currentColor,
-    15px 15px 0 currentColor,
-    20px 15px 0 currentColor,
-    25px 15px 0 currentColor,
-    35px 15px 0 currentColor,
-    40px 15px 0 currentColor,
-    0 20px 0 currentColor,
-    5px 20px 0 currentColor,
-    10px 20px 0 currentColor,
-    15px 20px 0 currentColor,
-    20px 20px 0 currentColor,
-    25px 20px 0 currentColor,
-    30px 20px 0 currentColor,
-    35px 20px 0 currentColor,
-    40px 20px 0 currentColor,
-    5px 25px 0 currentColor,
-    10px 25px 0 currentColor,
-    15px 25px 0 currentColor,
-    20px 25px 0 currentColor,
-    25px 25px 0 currentColor,
-    30px 25px 0 currentColor,
-    35px 25px 0 currentColor,
-    10px 30px 0 currentColor,
-    30px 30px 0 currentColor;
-  margin-bottom: 36px;
+    inset -14px -10px 0 var(--cheek),
+    inset 14px -10px 0 var(--cheek),
+    10px -8px 0 -2px var(--suit),
+    46px -8px 0 -2px var(--suit);
+  animation: buddyHop 2s ease-in-out infinite;
+}
+
+.pokite-pixel-buddy::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 26px;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 3.5px;
+  background: #091311;
+  border-radius: 0 0 3px 3px;
 }
 
 .buddy-ground-glow {
-  width: 48px;
+  width: 56px;
   height: 7px;
+  margin-top: 6px;
   border-radius: 999px;
-  background: rgba(34, 229, 107, 0.25);
+  background: rgba(92, 230, 200, 0.28);
   filter: blur(3px);
+  animation: shadowScale 2s ease-in-out infinite;
 }
 
-@keyframes buddyFloat {
+@keyframes buddyHop {
   0%, 100% {
     transform: translateY(0px);
   }
   50% {
     transform: translateY(-7px);
+  }
+}
+
+@keyframes shadowScale {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(0.78);
+    opacity: 0.22;
   }
 }
 
@@ -400,79 +403,6 @@ body.app-body {
 .empty-state h3 {
   color: var(--text);
   margin-bottom: 4px;
-}
-
-/* Editor Shell Preview */
-.editor-topbar {
-  height: 54px;
-  background: var(--bg-panel);
-  border-bottom: 1px solid var(--border);
-  padding: 0 18px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.editor-left-group,
-.editor-right-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.btn-ghost {
-  background: var(--bg-card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 6px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.active-project-title {
-  font-weight: 700;
-}
-
-.meta-badge {
-  font-size: 0.78rem;
-  color: var(--muted);
-  background: var(--bg-card);
-  padding: 4px 8px;
-  border-radius: 6px;
-}
-
-.autosave-status {
-  font-size: 0.8rem;
-  color: var(--green);
-}
-
-.btn-export {
-  background: var(--green);
-  color: #041208;
-  border: none;
-  padding: 8px 18px;
-  border-radius: 9px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.editor-placeholder-notice {
-  max-width: 680px;
-  margin: 60px auto;
-  padding: 24px;
-  border-radius: 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  color: var(--muted);
-}
-
-.editor-placeholder-notice strong {
-  display: block;
-  color: var(--text);
-  margin-bottom: 8px;
-  font-size: 1.1rem;
 }
 
 @media (max-width: 820px) {
