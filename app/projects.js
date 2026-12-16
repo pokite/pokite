@@ -33,6 +33,7 @@ function formatNow() {
 }
 
 function renderProjectsGrid() {
+  if (!projectsCount || !projectsGrid || !emptyState) return;
   projectsCount.textContent = `${projectsList.length} ${projectsList.length === 1 ? "project" : "projects"}`;
 
   if (projectsList.length === 0) {
@@ -104,12 +105,16 @@ function createAndOpenProject() {
 
 function openProject(projectId) {
   const proj = projectsList.find((p) => p.id === projectId);
-  if (!proj) return;
+  if (!proj || !homeView || !editorView) return;
 
   activeProjectId = proj.id;
-  document.getElementById("active-project-name").textContent = proj.name;
-  document.getElementById("player-ratio-tag").textContent = `${proj.ratio} • ${proj.fps} FPS`;
-  document.getElementById("export-thumb-label").textContent = `${proj.ratio} • FREE EXPORT`;
+  const titleEl = document.getElementById("active-project-name");
+  const tagEl = document.getElementById("player-ratio-tag");
+  const thumbBadge = document.getElementById("export-thumb-label");
+
+  if (titleEl) titleEl.textContent = proj.name;
+  if (tagEl) tagEl.textContent = `${proj.ratio} • ${proj.fps} FPS`;
+  if (thumbBadge) thumbBadge.textContent = `${proj.ratio} • FREE EXPORT`;
   applyAspectRatio(proj.ratio);
 
   if (typeof EDITOR_STATE !== "undefined") {
@@ -133,8 +138,10 @@ function backToHome() {
       saveProjects();
     }
   }
-  editorView.style.display = "none";
-  homeView.style.display = "grid";
+  if (editorView && homeView) {
+    editorView.style.display = "none";
+    homeView.style.display = "grid";
+  }
   renderProjectsGrid();
 }
 
