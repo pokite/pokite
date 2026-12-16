@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>pokite - Free Video Editor</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%230d2416' stroke='%2322e56b' stroke-width='4'/%3E%3Cpath d='M22 18h20l10 14-10 14H22L12 32l10-14z' fill='%2322e56b'/%3E%3Cpolygon points='28,24 41,32 28,40' fill='%23050806'/%3E%3C/svg%3E"
+  />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="editor.css" />
 </head>
@@ -13,9 +18,10 @@
     <aside class="sidebar">
       <div class="sidebar-brand">
         <div class="app-icon-box" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="24" height="24">
-            <rect x="3" y="3" width="26" height="26" rx="7" fill="#16b852" />
-            <polygon points="13,10 23,16 13,22" fill="#050806" />
+          <svg viewBox="0 0 64 64" width="26" height="26">
+            <rect x="4" y="4" width="56" height="56" rx="16" fill="#0d2416" stroke="#22e56b" stroke-width="4" />
+            <path d="M22 18h20l10 14-10 14H22L12 32l10-14z" fill="#22e56b" />
+            <polygon points="28,24 41,32 28,40" fill="#050806" />
           </svg>
         </div>
         <span class="sidebar-title">pokite</span>
@@ -95,7 +101,12 @@
       <div class="editor-left-group">
         <button type="button" id="back-to-home-btn" class="btn-ghost">← Home</button>
         <div class="mini-brand">
-          <span class="mini-icon">▶</span>
+          <span class="mini-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="16" height="16">
+              <path d="M22 18h20l10 14-10 14H22L12 32l10-14z" fill="#051108" />
+              <polygon points="28,24 41,32 28,40" fill="#22e56b" />
+            </svg>
+          </span>
           <span>pokite</span>
         </div>
         <span class="autosave-status" id="editor-autosave-label">✓ Project auto-saved</span>
