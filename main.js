@@ -9,6 +9,7 @@ function createMainWindow() {
     minHeight: 640,
     backgroundColor: "#070a08",
     title: "pokite - Free Video Editor",
+    icon: path.join(__dirname, "app", "favicones.png"),
     autoHideMenuBar: true,
     webPreferences: {
       nodeIntegration: false,
