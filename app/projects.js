@@ -5,148 +5,146 @@ const editorView = document.getElementById("editor-view");
 const projectsGrid = document.getElementById("projects-grid");
 const emptyState = document.getElementById("empty-projects-state");
 const projectsCount = document.getElementById("projects-count");
-const ratioSelect = document.getElementById("default-ratio");
-const fpsSelect = document.getElementById("default-fps");
-const createProjectBtn = document.getElementById("create-project-btn");
-const quickNewProjectBtn = document.getElementById("quick-new-project-btn");
-const backToHomeBtn = document.getElementById("back-to-home-btn");
-const activeProjectName = document.getElementById("active-project-name");
-const activeProjectMeta = document.getElementById("active-project-meta");
-const noticeProjectTitle = document.getElementById("notice-project-title");
+const defaultRatioSelect = document.getElementById("default-ratio");
+const defaultFpsSelect = document.getElementById("default-fps");
 
-let projects = loadProjects();
-let currentProjectId = null;
+let projectsList = [];
+let activeProjectId = null;
 
 function loadProjects() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
+    projectsList = raw ? JSON.parse(raw) : [];
+  } catch (err) {
+    projectsList = [];
   }
 }
 
 function saveProjects() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(projectsList));
+  } catch (err) {
+    // Ignore storage quota errors
+  }
 }
 
-function formatDate(timestamp) {
-  return new Date(timestamp).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit"
-  });
+function formatNow() {
+  return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
 
-function renderProjects() {
-  projectsGrid.innerHTML = "";
-  const total = projects.length;
-  projectsCount.textContent = `${total} ${total === 1 ? "project" : "projects"}`;
+function renderProjectsGrid() {
+  projectsCount.textContent = `${projectsList.length} ${projectsList.length === 1 ? "project" : "projects"}`;
 
-  if (total === 0) {
+  if (projectsList.length === 0) {
+    projectsGrid.innerHTML = "";
     emptyState.style.display = "block";
     return;
   }
 
   emptyState.style.display = "none";
-
-  projects.forEach((proj) => {
-    const card = document.createElement("div");
-    card.className = "project-card";
-
-    card.innerHTML = `
-      <div class="project-thumb" data-open="${proj.id}">${proj.ratio} • ${proj.fps} FPS</div>
+  projectsGrid.innerHTML = projectsList.map((proj) => `
+    <div class="project-card" data-id="${proj.id}">
+      <div class="project-thumb" data-open-id="${proj.id}">${proj.ratio} • ${proj.fps} FPS</div>
       <div>
-        <div class="project-name" data-open="${proj.id}">${escapeHtml(proj.name)}</div>
-        <div class="project-meta">Updated ${formatDate(proj.updatedAt)}</div>
+        <div class="project-name" data-open-id="${proj.id}">${proj.name}</div>
+        <div class="project-meta">Updated ${proj.updatedAt}</div>
       </div>
       <div class="project-actions">
-        <button type="button" class="btn-small open" data-open="${proj.id}">Open</button>
-        <button type="button" class="btn-small" data-rename="${proj.id}">Rename</button>
-        <button type="button" class="btn-small delete" data-delete="${proj.id}">Delete</button>
+        <button type="button" class="btn-small open" data-open-id="${proj.id}">Open</button>
+        <button type="button" class="btn-small delete" data-del-id="${proj.id}">Delete</button>
       </div>
-    `;
+    </div>
+  `).join("");
 
-    projectsGrid.appendChild(card);
+  projectsGrid.querySelectorAll("[data-open-id]").forEach((el) => {
+    el.addEventListener("click", () => {
+      openProject(el.getAttribute("data-open-id"));
+    });
+  });
+
+  projectsGrid.querySelectorAll("[data-del-id]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const id = btn.getAttribute("data-del-id");
+      projectsList = projectsList.filter((p) => p.id !== id);
+      saveProjects();
+      renderProjectsGrid();
+    });
   });
 }
 
-function escapeHtml(str) {
-  return str
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
+function applyAspectRatio(ratioStr) {
+  const canvas = document.getElementById("preview-canvas");
+  if (!canvas) return;
+  const map = {
+    "16:9": "16 / 9",
+    "9:16": "9 / 16",
+    "1:1": "1 / 1",
+    "4:5": "4 / 5"
+  };
+  canvas.style.aspectRatio = map[ratioStr] || "16 / 9";
 }
 
-function createNewProject() {
-  const index = projects.length + 1;
-  const newProj = {
+function createAndOpenProject() {
+  const ratio = defaultRatioSelect ? defaultRatioSelect.value : "16:9";
+  const fps = defaultFpsSelect ? defaultFpsSelect.value : "30";
+  const proj = {
     id: `proj_${Date.now()}`,
-    name: `pokite Project ${index}`,
-    ratio: ratioSelect.value,
-    fps: Number(fpsSelect.value),
-    updatedAt: Date.now(),
-    clips: []
+    name: `pokite Project ${projectsList.length + 1}`,
+    ratio,
+    fps,
+    updatedAt: `Today, ${formatNow()}`
   };
 
-  projects.unshift(newProj);
+  projectsList.unshift(proj);
   saveProjects();
-  renderProjects();
-  openProject(newProj.id);
+  renderProjectsGrid();
+  openProject(proj.id);
 }
 
-function openProject(id) {
-  const proj = projects.find((item) => item.id === id);
+function openProject(projectId) {
+  const proj = projectsList.find((p) => p.id === projectId);
   if (!proj) return;
 
-  currentProjectId = proj.id;
-  activeProjectName.textContent = proj.name;
-  activeProjectMeta.textContent = `${proj.ratio} • ${proj.fps} FPS`;
-  noticeProjectTitle.textContent = proj.name;
+  activeProjectId = proj.id;
+  document.getElementById("active-project-name").textContent = proj.name;
+  document.getElementById("player-ratio-tag").textContent = `${proj.ratio} • ${proj.fps} FPS`;
+  document.getElementById("export-thumb-label").textContent = `${proj.ratio} • FREE EXPORT`;
+  applyAspectRatio(proj.ratio);
+
+  if (typeof EDITOR_STATE !== "undefined") {
+    EDITOR_STATE.tracks = { video: [], overlay: [], audio: [] };
+    EDITOR_STATE.playhead = 0;
+    EDITOR_STATE.selectedClipId = null;
+    if (typeof renderAllEditor === "function") {
+      renderAllEditor();
+    }
+  }
 
   homeView.style.display = "none";
-  editorView.style.display = "block";
+  editorView.style.display = "flex";
 }
 
-function deleteProject(id) {
-  projects = projects.filter((item) => item.id !== id);
-  saveProjects();
-  renderProjects();
-}
-
-function renameProject(id) {
-  const proj = projects.find((item) => item.id === id);
-  if (!proj) return;
-
-  const nextName = prompt("Enter new project name:", proj.name);
-  if (nextName && nextName.trim()) {
-    proj.name = nextName.trim();
-    proj.updatedAt = Date.now();
-    saveProjects();
-    renderProjects();
+function backToHome() {
+  if (activeProjectId) {
+    const proj = projectsList.find((p) => p.id === activeProjectId);
+    if (proj) {
+      proj.updatedAt = `Today, ${formatNow()}`;
+      saveProjects();
+    }
   }
-}
-
-projectsGrid.addEventListener("click", (e) => {
-  const openId = e.target.getAttribute("data-open");
-  const deleteId = e.target.getAttribute("data-delete");
-  const renameId = e.target.getAttribute("data-rename");
-
-  if (openId) openProject(openId);
-  if (deleteId) deleteProject(deleteId);
-  if (renameId) renameProject(renameId);
-});
-
-createProjectBtn?.addEventListener("click", createNewProject);
-quickNewProjectBtn?.addEventListener("click", createNewProject);
-
-backToHomeBtn?.addEventListener("click", () => {
-  currentProjectId = null;
   editorView.style.display = "none";
   homeView.style.display = "grid";
-  renderProjects();
+  renderProjectsGrid();
+}
+
+document.getElementById("create-project-btn")?.addEventListener("click", createAndOpenProject);
+document.getElementById("quick-new-project-btn")?.addEventListener("click", createAndOpenProject);
+document.getElementById("back-to-home-btn")?.addEventListener("click", backToHome);
+
+defaultRatioSelect?.addEventListener("change", () => {
+  applyAspectRatio(defaultRatioSelect.value);
 });
 
-renderProjects();
+loadProjects();
+renderProjectsGrid();
